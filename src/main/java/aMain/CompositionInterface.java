@@ -4,7 +4,7 @@ package aMain;
 import javax.swing.*;
 import java.awt.*;
 
-import dataBase.animeJoinStudioRepositoryMySql.RepositoryAnimeJoinStudio;
+import dataBase.animeJoinStudioRepositoryMySql.PreparedStmt;
 import dataBase.animeRepositoryMySql.RepositoryAnime;
 import dataBase.studioRepositoryMySql.RepositoryStudio;
 import mvc.controller.AnimeJoinStudioService;
@@ -46,7 +46,7 @@ public class CompositionInterface extends JFrame {
             Anime animeView = new Anime(new AnimeService(new RepositoryAnime()));
             Studio studioView = new Studio(new StudioService(new RepositoryStudio()));
             AnimeJoinStudio joinView = new AnimeJoinStudio(
-                    new AnimeJoinStudioService(new RepositoryAnimeJoinStudio()));
+                    new AnimeJoinStudioService(new PreparedStmt()));
 
             CompositionInterface view = new CompositionInterface(animeView, studioView, joinView);
             view.start();
